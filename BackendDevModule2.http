@@ -1,0 +1,53 @@
+@host = http://localhost:5192
+
+### 1. Login -> copy accessToken from response into @token below
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "username": "admin", "password": "admin123" }
+
+###
+@token = PASTE_ACCESS_TOKEN_HERE
+
+### 2. Create user
+POST {{host}}/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Ada Lovelace", "email": "ada@example.com" }
+
+### 3. List users
+GET {{host}}/users
+Authorization: Bearer {{token}}
+
+### 4. Get user by id
+GET {{host}}/users/1
+Authorization: Bearer {{token}}
+
+### 5. Update user
+PUT {{host}}/users/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Ada King", "email": "ada.king@example.com" }
+
+### 6. Delete user
+DELETE {{host}}/users/1
+Authorization: Bearer {{token}}
+
+### 7. Validation error -> 400 ValidationProblem
+POST {{host}}/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "", "email": "not-an-email" }
+
+### 8. Malformed JSON -> caught by global exception handler -> 400 ProblemDetails
+POST {{host}}/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "broken"
+
+### 9. No token -> 401
+GET {{host}}/users
